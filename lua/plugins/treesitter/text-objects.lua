@@ -18,9 +18,7 @@ end
 local function follow_declarator(node)
     while node do
         local t = node:type()
-        if t:match("identifier$") then
-            return resolve_qualified(node)
-        end
+        if t:match("identifier$") then return resolve_qualified(node) end
         node = node:field("declarator")[1]
     end
 end
@@ -28,11 +26,19 @@ end
 -- Skip descending into these: parameters, generics, bodies - the name never
 -- lives inside them, and descending would pick up unrelated identifiers.
 local SKIP = {
-    parameter_list = true, formal_parameters = true, parameters = true,
-    type_parameters = true, type_arguments = true, template_parameter_list = true,
+    parameter_list = true,
+    formal_parameters = true,
+    parameters = true,
+    type_parameters = true,
+    type_arguments = true,
+    template_parameter_list = true,
     template_argument_list = true,
-    argument_list = true, arguments = true,
-    block = true, statement_block = true, body = true, compound_statement = true,
+    argument_list = true,
+    arguments = true,
+    block = true,
+    statement_block = true,
+    body = true,
+    compound_statement = true,
 }
 
 local function last_identifier(node)
@@ -87,8 +93,8 @@ local function goto_name(is_call)
         name = resolve_qualified(name)
     else
         name = resolve_qualified(node:field("name")[1])
-        or follow_declarator(node:field("declarator")[1])
-        or last_identifier(node)
+            or follow_declarator(node:field("declarator")[1])
+            or last_identifier(node)
     end
     if name then
         local row, col = name:start()
@@ -134,11 +140,15 @@ local function goto_function_raw(opts)
     -- the bare move (no name-snap) as their *last* act above. Re-register
     -- ourselves here, after that clobber, so ; and , repeat move+snap -
     -- always against the stable last_direction, not this call's opts.
-    require("nvim-treesitter-textobjects.repeatable_move").last_move =
-        { func = goto_function_raw, opts = { forward = last_direction, capture = last_capture }, additional_args = {} }
+    require("nvim-treesitter-textobjects.repeatable_move").last_move = {
+        func = goto_function_raw,
+        opts = { forward = last_direction, capture = last_capture },
+        additional_args = {},
+    }
 end
 
 local goto_function = require("nvim-treesitter-textobjects.repeatable_move").make_repeatable_move(
+    ---@param opts { forward: boolean, capture?: string }
     function(opts)
         last_direction = opts.forward
         last_capture = opts.capture or "@function.outer"
@@ -158,7 +168,7 @@ return {
 
             selection_modes = {
                 ["@parameter.outer"] = "v", -- charwise
-                ["@function.outer"] = "V",  -- linewise
+                ["@function.outer"] = "V", -- linewise
             },
             include_surrounding_whitespace = false,
         },

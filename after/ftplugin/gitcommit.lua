@@ -1,4 +1,3 @@
-local o = vim.opt_local
-o.spell = true
-o.spc = ""
-o.colorcolumn = "50,72"
+vim.wo[0][0].spell = true
+vim.bo.spellcapcheck = ""
+vim.wo[0][0].colorcolumn = "50,72"

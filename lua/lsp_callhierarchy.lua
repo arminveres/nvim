@@ -87,7 +87,7 @@ local function render(buf, roots, direction)
     local function add(node, prefix, is_last, is_root)
         local kind = KIND_INFO[node.item.kind] or DEFAULT_KIND
         local connector = is_root and "" or (is_last and "└─ " or "├─ ")
-        local file = vim.fn.fnamemodify(vim.uri_to_fname(node.item.uri), ":~:.")
+        local file = vim.fn.fnamemodify(vim.uri.to_fname(node.item.uri), ":~:.")
         local lnum = node.item.range.start.line + 1
         local suffix = node.truncated and "  (…)" or ""
 
@@ -204,7 +204,7 @@ function M.show(direction, opts)
                     local loc = locations[line - 1]
                     if not loc then return end
                     vim.api.nvim_win_close(0, true)
-                    vim.cmd.edit(vim.uri_to_fname(loc.uri))
+                    vim.cmd.edit(vim.uri.to_fname(loc.uri))
                     vim.api.nvim_win_set_cursor(
                         0,
                         { loc.range.start.line + 1, loc.range.start.character }

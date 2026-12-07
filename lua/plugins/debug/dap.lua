@@ -3,8 +3,7 @@
 
 ---@param config {type?:string, args?:string[]|fun():string[]?}
 local function get_args(config)
-    local args = type(config.args) == "function" and (config.args() or {}) or config.args or
-    {} --[[@as string[] | string ]]
+    local args = type(config.args) == "function" and (config.args() or {}) or config.args or {} --[[@as string[] | string ]]
     local args_str = type(args) == "table" and table.concat(args, " ") or args --[[@as string]]
 
     config = vim.deepcopy(config)
@@ -152,11 +151,13 @@ return {
 
         -- Dap UI setup
         -- For more information, see |:help nvim-dap-ui|
+        ---@diagnostic disable-next-line: missing-fields
         dapui.setup({
             -- Set icons to characters that are more likely to work in every terminal.
             --    Feel free to remove or use ones that you like more! :)
             --    Don't feel like these are good choices.
             icons = { expanded = "▾", collapsed = "▸", current_frame = "*" },
+            ---@diagnostic disable-next-line: missing-fields
             controls = {
                 icons = {
                     pause = "⏸",

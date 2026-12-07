@@ -1,8 +1,15 @@
 {
     "workspace.checkThirdParty": false,
+    "workspace.library": [
+        "$VIMRUNTIME",
+        "~/.local/share/nvim/lazy"
+    ],
     "diagnostics.globals": [
         "vim",
         "MiniFiles",
         "Snacks"
+    ],
+    "workspace.ignoreDir": [
+        "lua/plugins/ignore"
     ]
 }

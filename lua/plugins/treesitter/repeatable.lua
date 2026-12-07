@@ -47,8 +47,8 @@ return {
 
         -- spell does not get wrapped, so add by feeding the keys.
         local next_spell, prev_spell = repeat_move.make_repeatable_move_pair(
-            function() vim.api.nvim_feedkeys("]s", "n", {}) end,
-            function() vim.api.nvim_feedkeys("[s", "n", {}) end
+            function() vim.api.nvim_feedkeys("]s", "n", false) end,
+            function() vim.api.nvim_feedkeys("[s", "n", false) end
         )
 
         vim.keymap.set({ "n", "x", "o" }, "]s", next_spell, { desc = "Next Spell" })

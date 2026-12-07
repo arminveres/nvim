@@ -4,9 +4,7 @@ local STORAGE_PATH = vim.fn.stdpath("data") .. "/bookmarks.json"
 local MAX_SLOTS = 4
 
 -- Use Neovim's tab-local cwd (kept updated by root_project in autocmds)
-local function project_key()
-    return vim.fn.fnamemodify(vim.fn.getcwd(), ":p"):gsub("[/\\]$", "")
-end
+local function project_key() return vim.fn.fnamemodify(vim.fn.getcwd(), ":p"):gsub("[/\\]$", "") end
 
 local function load_all()
     local f = io.open(STORAGE_PATH, "r")
@@ -173,7 +171,7 @@ function M.toggle_menu()
         vim.api.nvim_buf_clear_namespace(buf, ns, 0, -1)
         for i = 1, MAX_SLOTS do
             if slots[i] == current_file then
-                vim.api.nvim_buf_add_highlight(buf, ns, "PmenuSel", i - 1, 0, -1)
+                vim.hl.range(buf, ns, "PmenuSel", { i - 1, 0 }, { i - 1, -1 })
                 break
             end
         end
@@ -218,12 +216,8 @@ function M.toggle_menu()
     local mo = { buffer = buf, nowait = true, silent = true }
     vim.keymap.set("n", "q", close, mo)
     vim.keymap.set("n", "<Esc>", close, mo)
-    vim.keymap.set("n", "<CR>", function()
-        jump_row(vim.api.nvim_win_get_cursor(win)[1])
-    end, mo)
-    vim.keymap.set("n", "d", function()
-        delete_row(vim.api.nvim_win_get_cursor(win)[1])
-    end, mo)
+    vim.keymap.set("n", "<CR>", function() jump_row(vim.api.nvim_win_get_cursor(win)[1]) end, mo)
+    vim.keymap.set("n", "d", function() delete_row(vim.api.nvim_win_get_cursor(win)[1]) end, mo)
     for i = 1, MAX_SLOTS do
         vim.keymap.set("n", tostring(i), function() jump_row(i) end, mo)
     end

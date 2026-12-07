@@ -1,4 +1,3 @@
-local o = vim.opt_local
-o.tabstop = 2
-o.shiftwidth = 2
-o.softtabstop = 2
+vim.bo.tabstop = 2
+vim.bo.shiftwidth = 2
+vim.bo.softtabstop = 2

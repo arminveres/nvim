@@ -21,6 +21,7 @@ vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI" }, {
         local parser = vim.treesitter.get_parser(buf, "nix", { error = false })
         if not parser then return end
         local cur = vim.api.nvim_win_get_cursor(0)
+        ---@type vim.treesitter.LanguageTree?
         local tree = parser:language_for_range({ cur[1] - 1, cur[2], cur[1] - 1, cur[2] })
         -- climb past injections without own 'comments', e.g. `comment` inside lua
         local value
