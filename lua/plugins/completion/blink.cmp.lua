@@ -2,8 +2,8 @@ return {
     {
         "saghen/blink.cmp",
         event = "InsertEnter",
-        -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)` you can use `gb` in `:Lazy` to rebuild the plugin as needed
-        build = function() require("blink.cmp").build():pwait() end,
+        -- build the fuzzy matcher from source, use `gb` in `:Lazy` to rebuild
+        build = vim.env.NIX_PROFILES and "nix run .#build-plugin" or "cargo build --release",
         dependencies = {
             "saghen/blink.lib",
             -- optional: provides snippets for the snippet source
