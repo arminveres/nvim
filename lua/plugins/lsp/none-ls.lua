@@ -32,6 +32,7 @@ local function setup()
             -- exclude markdown so we can let other formatter do it (bullet point formatting)
             formatting.prettier,
             formatting.shfmt,
+            formatting.xmllint,
             require("none-ls.formatting.ruff_format"),
             formatting.stylelint,
             formatting.nixfmt.with({ extra_args = { "--width=100" } }),
