@@ -1,7 +1,7 @@
 -- TODO: migrate to ui2 once more stable
 return {
     "folke/noice.nvim",
-    enabled = not vim.g.neovide,
+    enabled = not (vim.g.neovide or vim.g.nvgpui),
     event = "VeryLazy",
     keys = {
         {

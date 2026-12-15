@@ -162,8 +162,8 @@ return {
         },
         init = function()
             gruvbox_init()
-            if not vim.g.neovide then
-                -- skip transparency for neovide, messes with colors
+            if not (vim.g.neovide or vim.g.nvgpui) then
+                -- skip transparency for GUIs, messes with colors
                 load_transparency(false)
             end
             vim.cmd.colorscheme("gruvbox")
