@@ -164,6 +164,14 @@ local function get_macro_state()
     return " " .. warn .. rec .. reset .. " "
 end
 
+local function get_searchcount()
+    if vim.v.hlsearch == 0 then return "" end
+    local ok, sc = pcall(vim.fn.searchcount, { maxcount = 999 })
+    if not ok or not sc.total or sc.total == 0 then return "" end
+    local total = sc.incomplete == 2 and ">999" or sc.total
+    return string.format(" [%d/%s] ", sc.current, total)
+end
+
 local statusline_cache = ""
 
 --- Main render function
@@ -187,6 +195,7 @@ function _G.MyStatusline()
         .. file_name
         .. modified
         .. align -- right segment
+        .. get_searchcount()
         .. get_macro_state()
         .. get_lsps()
         .. filetype
@@ -208,3 +217,17 @@ function _G.MyStatusline()
 end
 
 vim.o.statusline = "%!v:lua.MyStatusline()"
+
+-- v:hlsearch and @/ change without firing events (`*`, `:noh`, ...), so the statusline would show
+-- a stale search count. Neovim has no event for this; instead poll the state after every key and
+-- redraw only on change. Alternative: intercept `search_count` messages via vim.ui_attach (heavier).
+local last_search = ""
+vim.on_key(function()
+    vim.schedule(function()
+        local state = vim.v.hlsearch .. vim.fn.getreg("/")
+        if state ~= last_search then
+            last_search = state
+            vim.cmd.redrawstatus()
+        end
+    end)
+end)
