@@ -24,6 +24,6 @@ vim.api.nvim_create_autocmd("WinEnter", {
             end
         end
 
-        if package.loaded["dropbar"] then vim.wo[cur_win_id].winbar = "%!v:lua.dropbar()" end
+        if package.loaded["dropbar"] then vim.wo[cur_win_id].winbar = "%{%v:lua.dropbar()%}" end
     end,
 })
